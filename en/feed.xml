@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>SuperDuper Engine: what's done</title>
+  <link>https://superduperengine.top/en/progress/</link>
+  <description>What already works in SuperDuper Engine, a game engine in development. Big blocks, once a quarter: editor, physics, worlds, saves and graphics.</description>
+  <language>en</language>
+  <item><title>Q4 2026</title><link>https://superduperengine.top/en/progress/</link><guid isPermaLink="false">2026-q4</guid><pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate><description>Editor: The scene, the properties of things, the game started right there. Physics: Character, collisions, projectiles, explosions. Worlds: Terrain, water, grass in the wind. Models: From Blender, together with their textures. Saves: Saving, loading, bringing old ones into a new version of the game. Controls: Gamepad, remappable buttons, menus and dialogues. Graphics groundwork: Our own. Light and shadows are in the works. Logo: A gumdrop. With eyes.</description></item>
+</channel>
+</rss>

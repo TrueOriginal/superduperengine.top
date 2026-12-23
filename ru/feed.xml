@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>SuperDuper Engine: что сделано</title>
+  <link>https://superduperengine.top/ru/progress/</link>
+  <description>Что уже работает в SuperDuper Engine, игровом движке в разработке. Большими блоками, раз в квартал: редактор, физика, миры, сохранения, графика.</description>
+  <language>ru</language>
+  <item><title>IV квартал 2026</title><link>https://superduperengine.top/ru/progress/</link><guid isPermaLink="false">2026-q4</guid><pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate><description>Редактор: Сцена, свойства предметов, запуск игры на месте. Физика: Персонаж, столкновения, снаряды, взрывы. Миры: Рельеф, вода, трава на ветру. Модели: Из Blender, вместе с текстурами. Сохранения: Запись, загрузка, перенос старых в новую версию игры. Управление: Геймпад, смена кнопок, меню и диалоги. Основа графики: Своя. Свет и тени в работе. Логотип: Мармеладка. С глазами.</description></item>
+</channel>
+</rss>

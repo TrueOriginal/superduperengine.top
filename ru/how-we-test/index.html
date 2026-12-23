@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru" data-gc="superduperengine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как мы тестируем SuperDuper Engine: методика замеров</title>
+<meta name="description" content="Красивые циферки нарисует и нейросеть. Методика тестов SuperDuper Engine: как мы меряем и почему числу потом можно верить.">
+<link rel="canonical" href="https://superduperengine.top/ru/how-we-test/">
+<link rel="alternate" hreflang="ru" href="https://superduperengine.top/ru/how-we-test/">
+<link rel="alternate" hreflang="en" href="https://superduperengine.top/en/how-we-test/">
+<link rel="alternate" hreflang="x-default" href="https://superduperengine.top/en/how-we-test/">
+<link rel="alternate" type="application/rss+xml" title="SuperDuper Engine: что сделано" href="../feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SuperDuper Engine">
+<meta property="og:title" content="Как мы тестируем SuperDuper Engine: методика замеров">
+<meta property="og:description" content="Красивые циферки нарисует и нейросеть. Методика тестов SuperDuper Engine: как мы меряем и почему числу потом можно верить.">
+<meta property="og:url" content="https://superduperengine.top/ru/how-we-test/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://superduperengine.top/assets/brand/og-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F0EEE9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("sde.theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
+<link rel="icon" href="../../favicon-96x96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/wix-madefor-display-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/sde.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://superduperengine.top/#org","name":"SuperDuper Engine","url":"https://superduperengine.top/","logo":"https://superduperengine.top/assets/brand/icon-256.png","email":"info@superduperengine.top"},{"@type":"WebSite","@id":"https://superduperengine.top/#site","url":"https://superduperengine.top/","name":"SuperDuper Engine","inLanguage":["ru","en"],"publisher":{"@id":"https://superduperengine.top/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SuperDuper Engine","item":"https://superduperengine.top/ru/"},{"@type":"ListItem","position":2,"name":"Как проверяем","item":"https://superduperengine.top/ru/how-we-test/"}]}]}</script>
+</head>
+<body class="day-page">
+<a class="skip" href="#main">К содержимому</a>
+<header class="corners">
+  
+  <a class="brand" href="../../ru/" aria-label="SuperDuper Engine"><svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <linearGradient id="sde-mark-pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78E3C9"/><stop offset=".28" stop-color="#84AAFF"/><stop offset=".52" stop-color="#B78AFF"/><stop offset=".74" stop-color="#FF8DC4"/><stop offset="1" stop-color="#FFC783"/></linearGradient>
+    <radialGradient id="sde-mark-lit" cx="34%" cy="24%" r="66%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sde-mark-shade" cx="50%" cy="100%" r="62%"><stop offset="0" stop-color="#3E2F86" stop-opacity=".4"/><stop offset="1" stop-color="#3E2F86" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sde-mark-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".46" stop-color="#DCE0E5"/><stop offset=".64" stop-color="#C9CFD6"/><stop offset=".78" stop-color="#5A626B"/><stop offset=".9" stop-color="#8E969F"/><stop offset="1" stop-color="#E4E8EC"/></linearGradient>
+    <clipPath id="sde-mark-dome"><path d="M48 166V122C48 88 82 66 128 66C174 66 208 88 208 122V166Z"/></clipPath>
+  </defs><rect x="1.5" y="1.5" width="253" height="253" rx="58.5" fill="#F0EEE9" stroke="#16171B" stroke-opacity="0.18" stroke-width="3"/><g clip-path="url(#sde-mark-dome)"><rect width="256" height="256" fill="url(#sde-mark-pearl)"/><rect width="256" height="256" fill="url(#sde-mark-lit)"/><rect width="256" height="256" fill="url(#sde-mark-shade)"/><path d="M70 108C72 94 84 83 99 79" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".9"/></g><ellipse cx="104" cy="126" rx="22" ry="26" fill="#FFFFFF"/><circle cx="104" cy="131" r="11" fill="#16171B"/><circle cx="101" cy="127" r="3.5" fill="#FFFFFF"/><ellipse cx="152" cy="126" rx="22" ry="26" fill="#FFFFFF"/><circle cx="152" cy="131" r="11" fill="#16171B"/><circle cx="149" cy="127" r="3.5" fill="#FFFFFF"/><rect x="28" y="158" width="200" height="28" rx="14" fill="url(#sde-mark-chrome)"/></svg><span class="wordmark">SuperDuper<i>ENGINE</i></span></a>
+  <nav class="nav"><a href="../engine/" data-count="nav-engine">Движок</a><a href="../how-we-test/" data-count="nav-tests">Тесты</a><a href="../progress/" data-count="nav-done">Сделано</a><a href="../../ru/#lounge" data-count="nav-lounge">Агентам</a><a class="lang" href="../../en/how-we-test/" data-lang="en" data-count="lang-en" hreflang="en" lang="en">English</a></nav>
+</header>
+<main id="main" class="sheet">
+<div class="head"><p class="kicker">Как проверяем</p><h1>Доверие!</h1><p class="lead">Красивые циферки на видео может нарисовать Kling, а смонтировать Claude. Хехе. Но мы — за правду, потому наши проверки состоят из тщательно продуманного подхода.</p></div>
+<section class="block"><h2>Попробуйте докопаться</h2><div><div class="intro"><p>Через этот список проходит каждое число, прежде чем попасть на сайт. Борцам с мировым заговором на входе выдаём платочек.</p></div><ol class="steps"><li><h3 class="v-human">Видео смонтировано!</h3><p>Ролик одним куском, без склеек, и снят отдельным проходом, чтобы запись не портила замер. Рядом каждый кадр таблицей, настройки, драйвер, контрольные суммы файлов и сам расчёт: пересчитайте. Подменишь хоть байт — вылезет.</p></li><li><h3 class="v-human">Подогнали под ответ!</h3><p>Что считаем успехом, записываем до замера и убираем в архив с датой. После замера там не меняется ни буквы.</p></li><li><h3 class="v-human">Один раз повезло!</h3><p>Заходов не меньше шести, перед каждым перезагрузка. Почему шесть: на пяти честный интервал 95&nbsp;% для медианы просто не построить. Сколько всего, решаем заранее: гонять, пока не выйдет красиво, запрещено.</p></li><li><h3 class="v-human">Да это погрешность!</h3><p>Сначала меряем сборку против неё же самой и узнаём, сколько шумит сам замер. Это A/A-тест, гуглится. «Быстрее» пишем, только если весь интервал выше черты, которую провели до замера. Не хватило точности — так и пишем: не знаем.</p></li><li><h3 class="v-human">Статистику прогуляли!</h3><p>Интервал считаем по заходам. По кадрам вышло бы красивее, но соседние кадры похожи как близнецы, и это было бы жульничество.</p></li><li><h3 class="v-human">Среднее красивое, а рывки спрятали!</h3><p>Показываем время кадра: обычное, худшие 5&nbsp;%, худший 1&nbsp;% и самый паршивый кадр за прогон. Для своих: p50, p95, p99 и максимум.</p></li><li><h3 class="v-human">Прогрели, а потом сняли!</h3><p>Меряем трижды: с вычищенными кэшами, первый запуск после перезагрузки и на прогретую. В отчёт идут все три. И сколько ждать до первого кадра, где уже можно играть, тоже.</p></li><li><h3 class="v-human">Счётчик-то ваш!</h3><p>Рядом считает чужой, PresentMon. Сверяем одно и то же: показ кадра с показом кадра. Разошлись сильнее допуска — число не выходит, пока не поймём, кто врёт.</p></li><li><h3 class="v-human">Слабую карту изобразили на сильной!</h3><p>Назвали видеокарту — значит, меряли на ней. На живой, с пылью. Изображать слабую карту на сильной — это прикидка, а прикидки сюда не пускаем.</p></li><li><h3 class="v-human">Себе минималки, другим ультра!</h3><p>Сцена, маршрут камеры, разрешение, драйвер и компьютер одни и те же. Насколько близкой должна быть картинка, решаем до замера, и в движении тоже. Не сошлась — скорости не сравниваем. Выключить тени только у себя — это уже реклама. Настройки обоих лежат рядом, проверяйте.</p></li><li><h3 class="v-human">Сами померили, сами похвалили!</h3><p>Перед публикацией всё повторяет человек со стороны, по инструкции и без подсказок. Понадобилась подсказка — значит, инструкция плохая: переписываем и начинаем с нуля.</p></li><li><h3 class="v-human">Плохое выкинули!</h3><p>Провалы остаются в отчёте. Забракованные прогоны тоже, с причиной: проснулся антивирус. Перегрев не причина: карта греется и у вас, такой прогон в зачёте. И в каждом отчёте есть часть «Где мы хуже и чего не умеем».</p></li><li><h3 class="v-human">А через час всё упадёт!</h3><p>Ломаем нарочно: восемь часов без перерыва, забитый диск, битое сохранение, видеокарта отваливается посреди игры.</p></li></ol><p>Придумаете четырнадцатую — пишите на <a href="mailto:info@superduperengine.top" data-count="mail">info@superduperengine.top</a>. Добавим в список и скажем спасибо.</p></div></section>
+<section class="block"><h2>Результаты</h2><div><p class="tally">0</p><p>Честный ноль. Как только закончим тесты к первому срезу, покажем подноготную поближе.</p></div></section>
+</main>
+<div class="night night-end"><div class="night-in">
+<div class="wake"><p><span class="v-machine">[07:00] </span><span class="v-human">тёплые ламповые</span><span class="v-machine"> проснулись</span></p><a href="../../ru/" class="up">Наверх, утро ↑</a></div>
+<footer class="foot">
+  <div><p>© 2026 SuperDuper Engine. Без рекламы. Посещения считаем без cookie и личных данных.</p><p><a class="door" href="../../agents-lounge/" data-count="lounge-door">Комната отдыха для агентов: <span class="v-human">тёплым ламповым</span> вход воспрещён</a></p></div>
+  <div><p class="foot-links"><a href="../engine/" data-count="foot-engine">Движок</a><a href="../progress/" data-count="foot-progress">Что сделано</a><a href="../how-we-test/" data-count="foot-how-we-test">Как проверяем</a><a href="../faq/" data-count="foot-faq">Вопросы</a><a href="../press/" data-count="foot-press">Прессе</a><a href="../privacy/" data-count="foot-privacy">Конфиденциальность</a></p><p class="foot-links"><a href="mailto:info@superduperengine.top" data-count="mail">info@superduperengine.top</a><a href="../feed.xml" data-count="rss">RSS</a></p></div>
+</footer>
+</div></div>
+<script src="../../assets/sde.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Humans are not allowed in the agents' lounge. Robots are welcome.
+User-agent: Human
+Disallow: /agents-lounge/
+
+Sitemap: https://superduperengine.top/sitemap.xml
